@@ -1098,4 +1098,21 @@ a.verde {
     opacity: 1;
     stroke-width: 48;
     filter: brightness(1.05);
+}/* Destaque da rosca no celular */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .area-rosca:has(.item-legenda:target) .fatia {
+        opacity: 0.45;
+        stroke-width: 42;
+    }
+
+    .area-rosca:has(#pagos:target) .fatia-pagos,
+    .area-rosca:has(#programados:target) .fatia-programados,
+    .area-rosca:has(#proximos:target) .fatia-proximos,
+    .area-rosca:has(#vencidos:target) .fatia-vencidos {
+        opacity: 1;
+        stroke-width: 48;
+        filter: brightness(1.05);
+    }
 }

@@ -1062,4 +1062,40 @@ a.verde {
 .barra:focus .tooltip {
     opacity: 1;
     visibility: visible;
+}/* INTERATIVIDADE DO MENU LATERAL */
+
+.sidebar nav a:hover,
+.sidebar nav a:focus,
+.sidebar nav a:active {
+    background-color: #116c48 !important;
+    transform: translateX(3px);
+}
+
+/* INTERATIVIDADE DO CONTROLE ANUAL */
+
+.mes .barra:hover,
+.mes .barra:focus,
+.mes .barra:active {
+    background-color: #03452f !important;
+    transform: scaleX(1.1);
+    z-index: 10;
+}
+
+.barra:hover .tooltip,
+.barra:focus .tooltip,
+.barra:active .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* INTERATIVIDADE DO GRÁFICO DE ROSCA */
+
+.rosca-svg:has(a:is(:hover, :focus, :active)) .fatia {
+    opacity: 0.45;
+}
+
+.rosca-svg a:is(:hover, :focus, :active) .fatia {
+    opacity: 1;
+    stroke-width: 48;
+    filter: brightness(1.05);
 }

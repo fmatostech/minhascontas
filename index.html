@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Contas</title>
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Ícones SVG -->
+    <svg class="hidden" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="carteira" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="15" rx="3"/>
+            <path d="M3 9h18 M16 13h5"/>
+        </symbol>
+
+        <symbol id="casa" viewBox="0 0 24 24">
+            <path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/>
+        </symbol>
+
+        <symbol id="documento" viewBox="0 0 24 24">
+            <rect x="5" y="3" width="14" height="18" rx="2"/>
+            <path d="M8 8h8 M8 12h8 M8 16h6"/>
+        </symbol>
+
+        <symbol id="etiqueta" viewBox="0 0 24 24">
+            <path d="M3 3h9l9 9-9 9-9-9z"/>
+            <circle cx="7" cy="7" r="1"/>
+        </symbol>
+
+        <symbol id="relogio" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 6v6l4 2"/>
+        </symbol>
+
+        <symbol id="calendario" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M7 2v6 M17 2v6 M3 10h18"/>
+        </symbol>
+
+        <symbol id="engrenagem" viewBox="0 0 24 24">
+            <path d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </symbol>
+
+        <symbol id="lupa" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6"/>
+            <path d="M15 15l6 6"/>
+        </symbol>
+
+        <symbol id="sino" viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4"/>
+        </symbol>
+
+        <symbol id="grafico" viewBox="0 0 24 24">
+            <path d="M3 3v18h18 M6 15l5-5 4 3 6-7 M16 6h5v5"/>
+        </symbol>
+
+        <symbol id="seta" viewBox="0 0 24 24">
+            <path d="M9 5l7 7-7 7"/>
+        </symbol>
+
+        <symbol id="seta-baixo" viewBox="0 0 24 24">
+            <path d="M5 9l7 7 7-7"/>
+        </symbol>
+    </svg>
+
+    <!-- Menu lateral -->
+    <aside class="sidebar">
+
+        <h2 class="flex items-center gap-2">
+            <svg class="icone">
+                <use href="#carteira"/>
+            </svg>
+            Minhas Contas
+        </h2>
+
+        <nav class="flex flex-col gap-2">
+
+            <a href="#inicio">
+                <svg class="icone">
+                    <use href="#casa"/>
+                </svg>
+                Início
+            </a>
+
+            <a href="#registro">
+                <svg class="icone">
+                    <use href="#documento"/>
+                </svg>
+                Registro de contas
+            </a>
+
+            <a href="#categorias">
+                <svg class="icone">
+                    <use href="#etiqueta"/>
+                </svg>
+                Categorias
+            </a>
+
+            <a href="#historico">
+                <svg class="icone">
+                    <use href="#relogio"/>
+                </svg>
+                Histórico
+            </a>
+
+            <a href="#prazos">
+                <svg class="icone">
+                    <use href="#calendario"/>
+                </svg>
+                Prazos de vencimento
+            </a>
+
+            <a href="#configuracoes">
+                <svg class="icone">
+                    <use href="#engrenagem"/>
+                </svg>
+                Configurações
+            </a>
+
+        </nav>
+
+        <div class="linha-divisoria"></div>
+
+        <details class="perfil menu-perfil" id="configuracoes">
+
+            <summary class="flex items-center gap-3">
+
+                <span class="avatar">AL</span>
+
+                <div class="flex-1">
+                    <strong>Aline</strong>
+                    <p>Meu perfil</p>
+                </div>
+
+                <svg class="icone">
+                    <use href="#seta"/>
+                </svg>
+
+            </summary>
+
+            <div class="painel-perfil">
+                <p>Nome: Aline</p>
+                <p>Conta pessoal</p>
+            </div>
+
+        </details>
+
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main id="inicio" class="flex-1 min-w-0 p-4 md:p-6">
+
+        <!-- Cabeçalho -->
+        <header class="cabecalho flex flex-wrap items-center justify-between gap-4">
+
+            <div class="campo-busca">
+
+                <svg class="icone">
+                    <use href="#lupa"/>
+                </svg>
+
+                <input type="search"
+                       aria-label="Buscar contas"
+                       placeholder="Buscar contas, categorias...">
+
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <!-- Notificações -->
+                <details class="notificacoes">
+
+                    <summary aria-label="Notificações">
+
+                        <svg class="icone">
+                            <use href="#sino"/>
+                        </svg>
+
+                        <span class="ponto-notificacao"></span>
+
+                    </summary>
+
+                    <div class="painel-notificacoes">
+                        <h3>Notificações</h3>
+                        <p>Você possui 2 vencimentos próximos.</p>
+                        <p>Confira suas contas programadas.</p>
+                    </div>
+
+                </details>
+
+                <!-- Perfil superior -->
+                <details class="perfil-superior">
+
+                    <summary class="flex items-center gap-2">
+
+                        <span class="avatar">AL</span>
+
+                        <strong>Aline</strong>
+
+                        <svg class="icone">
+                            <use href="#seta-baixo"/>
+                        </svg>
+
+                    </summary>
+
+                    <div class="painel-notificacoes">
+                        <h3>Meu perfil</h3>
+                        <p>Nome: Aline</p>
+                        <p>Conta pessoal</p>
+                    </div>
+
+                </details>
+
+            </div>
+
+        </header>
+
+        <!-- Saudação e calendário -->
+        <section class="flex flex-wrap justify-between items-center gap-4 my-6">
+
+            <div>
+                <h1 class="text-3xl font-bold">Olá, Aline!</h1>
+                <p>Aqui está um resumo das suas finanças.</p>
+            </div>
+
+            <div class="campo-seletor">
+
+                <svg class="icone">
+                    <use href="#calendario"/>
+                </svg>
+
+                <select class="seletor" aria-label="Selecionar mês">
+
+                    <option>Janeiro de 2026</option>
+                    <option>Fevereiro de 2026</option>
+                    <option>Março de 2026</option>
+                    <option>Abril de 2026</option>
+                    <option>Maio de 2026</option>
+                    <option>Junho de 2026</option>
+                    <option>Julho de 2026</option>
+                    <option>Agosto de 2026</option>
+                    <option>Setembro de 2026</option>
+                    <option>Outubro de 2026</option>
+                    <option>Novembro de 2026</option>
+                    <option selected>Dezembro de 2026</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- Cartões financeiros -->
+        <section id="registro" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+            <!-- Total de gastos -->
+            <article class="cartao">
+
+                <details class="detalhes-cartao">
+
+                    <summary class="cabecalho-cartao">
+
+                        <span class="icone-cartao verde-claro">
+                            <svg class="icone">
+                                <use href="#grafico"/>
+                            </svg>
+                        </span>
+
+                        <h3>Total de gastos</h3>
+
+                        <svg class="icone seta-cartao">
+                            <use href="#seta"/>
+                        </svg>
+
+                    </summary>
+
+                    <div class="informacao-extra">
+                        <p>Gastos registrados: R$ 1.920,00.</p>
+                    </div>
+
+                </details>
+
+                <p>Dezembro de 2026</p>
+
+                <strong class="valor verde">R$ 1.920,00</strong>
+
+                <p>
+                    <span class="verde font-bold">↓ 15,79%</span>
+                    em relação a novembro
+                </p>
+
+            </article>
+
+            <!-- Vencimentos próximos -->
+            <article class="cartao">
+
+                <details class="detalhes-cartao">
+
+                    <summary class="cabecalho-cartao">
+
+                        <span class="icone-cartao azul-claro">
+                            <svg class="icone">
+                                <use href="#calendario"/>
+                            </svg>
+                        </span>
+
+                        <h3>Vencimentos próximos</h3>
+
+                        <svg class="icone seta-cartao">
+                            <use href="#seta"/>
+                        </svg>
+
+                    </summary>
+
+                    <div class="informacao-extra">
+                        <p>2 contas com vencimento próximo.</p>
+                    </div>
+
+                </details>
+
+                <strong class="valor">2</strong>
+
+                <p>nos próximos 7 dias</p>
+
+            </article>
+
+            <!-- Contas programadas -->
+            <article class="cartao">
+
+                <details class="detalhes-cartao">
+
+                    <summary class="cabecalho-cartao">
+
+                        <span class="icone-cartao verde-claro">
+                            <svg class="icone">
+                                <use href="#documento"/>
+                            </svg>
+                        </span>
+
+                        <h3>Total de contas programadas</h3>
+
+                        <svg class="icone seta-cartao">
+                            <use href="#seta"/>
+                        </svg>
+
+                    </summary>
+
+                    <div class="informacao-extra">
+                        <p>3 contas programadas para o mês.</p>
+                    </div>
+
+                </details>
+
+                <strong class="valor">3</strong>
+
+                <p>para o mês selecionado</p>
+
+            </article>
+
+        </section>
+
+        <!-- Gráficos -->
+        <section class="area-graficos grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+
+            <!-- Gráfico de rosca -->
+            <article class="cartao" id="prazos">
+
+                <div class="flex justify-between items-center">
+
+                    <h2>Prazos de vencimento</h2>
+
+                    <a class="verde" href="#categorias">
+                        Ver todos ›
+                    </a>
+
+                </div>
+
+                <div class="area-rosca">
+
+                    <svg class="rosca-svg"
+                         viewBox="0 0 220 220"
+                         aria-label="Distribuição das contas">
+
+                        <!-- Contas pagas -->
+                        <a href="#pagos" aria-label="Todos pagos: 5 contas">
+
+                            <circle class="fatia fatia-pagos"
+                                    cx="110"
+                                    cy="110"
+                                    r="80"
+                                    pathLength="100">
+
+                                <title>Todos pagos: 5 contas — 45%</title>
+
+                            </circle>
+
+                        </a>
+
+                        <!-- Contas programadas -->
+                        <a href="#programados" aria-label="Programados: 3 contas">
+
+                            <circle class="fatia fatia-programados"
+                                    cx="110"
+                                    cy="110"
+                                    r="80"
+                                    pathLength="100">
+
+                                <title>Programados: 3 contas — 27%</title>
+
+                            </circle>
+
+                        </a>
+
+                        <!-- Vencimentos próximos -->
+                        <a href="#proximos" aria-label="Vencimentos próximos: 2 contas">
+
+                            <circle class="fatia fatia-proximos"
+                                    cx="110"
+                                    cy="110"
+                                    r="80"
+                                    pathLength="100">
+
+                                <title>Vencimentos próximos: 2 contas — 18%</title>
+
+                            </circle>
+
+                        </a>
+
+                        <!-- Contas vencidas -->
+                        <a href="#vencidos" aria-label="Vencidos: 1 conta">
+
+                            <circle class="fatia fatia-vencidos"
+                                    cx="110"
+                                    cy="110"
+                                    r="80"
+                                    pathLength="100">
+
+                                <title>Vencidos: 1 conta — 9%</title>
+
+                            </circle>
+
+                        </a>
+
+                        <!-- Porcentagens da rosca -->
+                        <g class="textos-rosca">
+
+                            <text x="189" y="102">45%</text>
+                            <text x="67" y="181">27%</text>
+                            <text x="36" y="80">18%</text>
+                            <text x="87" y="34">9%</text>
+
+                        </g>
+
+                        <!-- Centro do gráfico -->
+                        <g class="centro-grafico">
+
+                            <text x="110" y="106" class="numero-rosca">11</text>
+
+                            <text x="110" y="124">contas</text>
+
+                            <text x="110" y="139">no mês</text>
+
+                        </g>
+
+                    </svg>
+
+                    <!-- Legenda do gráfico -->
+                    <div class="legenda" id="categorias">
+
+                        <div class="item-legenda" id="pagos">
+
+                            <span class="bolinha cor-pagos"></span>
+
+                            <span>Todos pagos</span>
+
+                            <strong>5</strong>
+
+                            <span>45%</span>
+
+                        </div>
+
+                        <div class="item-legenda" id="programados">
+
+                            <span class="bolinha cor-programados"></span>
+
+                            <span>Programados</span>
+
+                            <strong>3</strong>
+
+                            <span>27%</span>
+
+                        </div>
+
+                        <div class="item-legenda" id="proximos">
+
+                            <span class="bolinha cor-proximos"></span>
+
+                            <span>Vencimentos próximos</span>
+
+                            <strong>2</strong>
+
+                            <span>18%</span>
+
+                        </div>
+
+                        <div class="item-legenda" id="vencidos">
+
+                            <span class="bolinha cor-vencidos"></span>
+
+                            <span>Vencidos</span>
+
+                            <strong>1</strong>
+
+                            <span>9%</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- Controle anual -->
+            <article class="cartao" id="historico">
+
+                <div class="flex justify-between items-center">
+
+                    <h2>Controle anual</h2>
+
+                    <select class="seletor" aria-label="Selecionar ano">
+
+                        <option>2022</option>
+                        <option>2023</option>
+                        <option>2024</option>
+                        <option>2025</option>
+                        <option selected>2026</option>
+                        
+
+                    </select>
+
+                </div>
+
+                <div class="area-controle-anual">
+
+                    <!-- Eixo vertical -->
+                    <div class="eixo-valores">
+
+                        <span>R$ 4.000</span>
+                        <span>R$ 3.000</span>
+                        <span>R$ 2.000</span>
+                        <span>R$ 1.000</span>
+                        <span>R$ 0</span>
+
+                    </div>
+
+                    <!-- Gráfico de barras -->
+                    <div class="grafico-barras">
+
+                        <!-- Janeiro -->
+                        <div class="mes janeiro">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Janeiro: R$ 1.200,00">
+
+                                <span class="tooltip">R$ 1.200,00</span>
+
+                            </button>
+
+                            <small>Jan</small>
+
+                        </div>
+
+                        <!-- Fevereiro -->
+                        <div class="mes fevereiro">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Fevereiro: R$ 1.680,00">
+
+                                <span class="tooltip">R$ 1.680,00</span>
+
+                            </button>
+
+                            <small>Fev</small>
+
+                        </div>
+
+                        <!-- Março -->
+                        <div class="mes marco">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Março: R$ 1.400,00">
+
+                                <span class="tooltip">R$ 1.400,00</span>
+
+                            </button>
+
+                            <small>Mar</small>
+
+                        </div>
+
+                        <!-- Abril -->
+                        <div class="mes abril">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Abril: R$ 1.920,00">
+
+                                <span class="tooltip">R$ 1.920,00</span>
+
+                            </button>
+
+                            <small>Abr</small>
+
+                        </div>
+
+                        <!-- Maio -->
+                        <div class="mes maio">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Maio: R$ 1.920,00">
+
+                                <span class="tooltip">R$ 1.920,00</span>
+
+                            </button>
+
+                            <small>Mai</small>
+
+                        </div>
+
+                        <!-- Junho -->
+                        <div class="mes junho">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Junho: R$ 1.400,00">
+
+                                <span class="tooltip">R$ 1.400,00</span>
+
+                            </button>
+
+                            <small>Jun</small>
+
+                        </div>
+
+                        <!-- Julho -->
+                        <div class="mes julho">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Julho: R$ 1.720,00">
+
+                                <span class="tooltip">R$ 1.720,00</span>
+
+                            </button>
+
+                            <small>Jul</small>
+
+                        </div>
+
+                        <!-- Agosto -->
+                        <div class="mes agosto">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Agosto: R$ 2.080,00">
+
+                                <span class="tooltip">R$ 2.080,00</span>
+
+                            </button>
+
+                            <small>Ago</small>
+
+                        </div>
+
+                        <!-- Setembro -->
+                        <div class="mes setembro">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Setembro: R$ 2.360,00">
+
+                                <span class="tooltip">R$ 2.360,00</span>
+
+                            </button>
+
+                            <small>Set</small>
+
+                        </div>
+
+                        <!-- Outubro -->
+                        <div class="mes outubro">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Outubro: R$ 2.450,00">
+
+                                <span class="tooltip">R$ 2.450,00</span>
+
+                            </button>
+
+                            <small>Out</small>
+
+                        </div>
+
+                        <!-- Novembro -->
+                        <div class="mes novembro">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Novembro: R$ 2.280,00">
+
+                                <span class="tooltip">R$ 2.280,00</span>
+
+                            </button>
+
+                            <small>Nov</small>
+
+                        </div>
+
+                        <!-- Dezembro -->
+                        <div class="mes dezembro">
+
+                            <button class="barra"
+                                    type="button"
+                                    aria-label="Dezembro: R$ 1.920,00">
+
+                                <span class="tooltip">R$ 1.920,00</span>
+
+                            </button>
+
+                            <small>Dez</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

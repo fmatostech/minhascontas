@@ -1152,29 +1152,133 @@ a.verde {
 
 @media (hover: hover) and (pointer: fine) {
 
-    /* Menu lateral */
-    .sidebar nav a:focus,
-    .sidebar nav a:active {
-        background-color: rgba(34, 197, 94, 0.20);
-        box-shadow: inset 0 0 0 1px #22c55e;
+}/* Botão mobile escondido no computador */
+
+.botao-menu-mobile {
+    display: none;
+}
+
+/* Ajustes exclusivos para celular */
+
+@media (max-width: 767px) {
+
+    /* Cabeçalho do menu */
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 16px;
+    }
+
+    /* Botão de três pontinhos */
+
+    .botao-menu-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        right: 16px;
+        top: 12px;
+        font-size: 30px;
+        cursor: pointer;
+        color: white;
+        width: 40px;
+        height: 40px;
         border-radius: 8px;
     }
 
-    /* Gráfico de rosca */
+    /* Esconde as opções do menu */
+
+    .sidebar nav,
+    .sidebar .linha-divisoria,
+    .sidebar .menu-perfil {
+        display: none;
+    }
+
+    /* Abre o menu pelo botão */
+
+    .sidebar:has(#menu-mobile:checked) nav {
+        display: flex;
+        position: absolute;
+        right: 12px;
+        top: 65px;
+        width: 240px;
+        padding: 16px;
+        background: #124b38;
+        border-radius: 12px 12px 0 0;
+        z-index: 100;
+    }
+
+    /* Perfil dentro do menu */
+
+    .sidebar:has(#menu-mobile:checked) .menu-perfil {
+        display: block;
+        position: absolute;
+        right: 12px;
+        top: 365px;
+        width: 240px;
+        padding: 16px;
+        background: #124b38;
+        border-radius: 0 0 12px 12px;
+        z-index: 100;
+    }
+
+    /* Notificações e perfil ao lado da saudação */
+
+    main {
+        position: relative;
+    }
+
+    .cabecalho > .flex {
+        position: absolute;
+        top: 85px;
+        right: 16px;
+        gap: 10px;
+        z-index: 20;
+    }
+
+    .cabecalho .campo-busca {
+        width: 100%;
+    }
+
+    main h1 {
+        font-size: 23px;
+    }
+
+    .perfil-superior .avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .perfil-superior strong {
+        font-size: 12px;
+    }
+
+    /* Destaque mais vivo no gráfico de rosca */
+
+    .rosca-svg {
+        overflow: visible;
+    }
+
     .rosca-svg .fatia {
-        transition: opacity 0.3s, transform 0.3s;
+        cursor: pointer;
+        transition: opacity 0.25s,
+                    transform 0.25s,
+                    filter 0.25s;
         transform-origin: center;
         transform-box: fill-box;
-        cursor: pointer;
     }
 
     .rosca-svg:has(a:focus) .fatia {
-        opacity: 0.25;
+        opacity: 0.15;
     }
 
     .rosca-svg a:focus .fatia,
     .rosca-svg a:active .fatia {
         opacity: 1;
-        transform: scale(1.05);
+        transform: scale(1.10);
+        filter: saturate(1.6) brightness(1.15);
+        stroke-width: 58px;
     }
 }

@@ -1115,4 +1115,37 @@ a.verde {
         stroke-width: 48;
         filter: brightness(1.05);
     }
+}/* Destaque do menu lateral ao clicar */
+
+.sidebar nav a:focus,
+.sidebar nav a:active {
+    background-color: #16824f;
+    border-radius: 6px;
+}
+
+/* Efeito de seleção no gráfico de rosca */
+
+.rosca-svg .fatia {
+    cursor: pointer;
+    transition: opacity 0.3s, stroke-width 0.3s;
+}
+
+/* Reduz o destaque das outras fatias */
+
+.rosca-svg:has(a:focus) .fatia {
+    opacity: 0.3;
+}
+
+/* Destaca a fatia selecionada */
+
+.rosca-svg a:focus .fatia,
+.rosca-svg a:active .fatia {
+    opacity: 1;
+    stroke-width: 55px;
+}
+
+/* Remove o contorno padrão do navegador */
+
+.rosca-svg a:focus {
+    outline: none;
 }

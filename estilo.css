@@ -16,16 +16,11 @@ a {
     color: inherit;
 }
 
-button,
-select,
-summary,
-a {
+button, select, summary, a {
     cursor: pointer;
 }
 
-button,
-input,
-select {
+button, input, select {
     font: inherit;
 }
 
@@ -81,6 +76,11 @@ a:focus-visible {
     height: 26px;
 }
 
+.sidebar nav {
+    position: relative;
+    padding-bottom: 15px;
+}
+
 .sidebar nav a {
     display: flex;
     align-items: center;
@@ -88,19 +88,22 @@ a:focus-visible {
     padding: 15px 12px;
     border-radius: 6px;
     font-size: 14px;
-    transition: background-color 0.2s,
-                transform 0.2s;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
-.sidebar nav a:hover {
-    background-color: #116c48;
-    transform: translateX(3px);
-}
-
-.sidebar nav .ativo,
-.sidebar nav a:first-child {
-    background-color: #16824f;
-    font-weight: bold;
+.sidebar nav::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+    );
 }
 
 .linha-divisoria {
@@ -109,7 +112,7 @@ a:focus-visible {
     margin-bottom: 10px;
 }
 
-/* PERFIL DO USUÁRIO */
+/* PERFIL LATERAL */
 
 .perfil {
     position: relative;
@@ -118,15 +121,10 @@ a:focus-visible {
     transition: background-color 0.2s;
 }
 
-.perfil:hover {
-    background-color: #116c48;
-}
-
 .perfil summary {
     display: flex;
     align-items: center;
     gap: 12px;
-    cursor: pointer;
 }
 
 .perfil strong {
@@ -227,24 +225,10 @@ a:focus-visible {
     color: #87948d;
 }
 
-.busca {
-    width: 65%;
-    min-width: 200px;
-    padding: 12px 16px;
-    border: 1px solid #d8e4dc;
-    border-radius: 8px;
-    background-color: white;
-    font-size: 14px;
-    outline: none;
-}
+/* NOTIFICAÇÕES E PERFIL SUPERIOR */
 
-.busca:focus {
-    border-color: #16824f;
-}
-
-/* NOTIFICAÇÕES */
-
-.notificacoes {
+.notificacoes,
+.perfil-superior {
     position: relative;
 }
 
@@ -257,10 +241,6 @@ a:focus-visible {
     justify-content: center;
     border-radius: 50%;
     transition: background-color 0.2s;
-}
-
-.notificacoes summary:hover {
-    background-color: #c8e6d2;
 }
 
 .ponto-notificacao {
@@ -286,6 +266,7 @@ a:focus-visible {
     border-radius: 10px;
     box-shadow: 0 5px 20px #00000015;
     z-index: 100;
+    overflow-wrap: anywhere;
 }
 
 .painel-notificacoes h3 {
@@ -300,20 +281,10 @@ a:focus-visible {
     padding: 8px 0;
 }
 
-/* PERFIL SUPERIOR */
-
-.perfil-superior {
-    position: relative;
-}
-
 .perfil-superior summary {
     padding: 5px 8px;
     border-radius: 8px;
     transition: background-color 0.2s;
-}
-
-.perfil-superior summary:hover {
-    background-color: #c8e6d2;
 }
 
 .perfil-superior summary > .icone {
@@ -350,7 +321,6 @@ a:focus-visible {
     border-radius: 7px;
     padding: 10px 15px;
     font-size: 14px;
-    cursor: pointer;
     outline: none;
     transition: border-color 0.2s;
 }
@@ -360,8 +330,8 @@ a:focus-visible {
     padding-left: 0;
 }
 
-.seletor:hover,
-.seletor:focus {
+.seletor:focus,
+.campo-seletor:focus-within {
     border-color: #16824f;
 }
 
@@ -387,10 +357,6 @@ main section > div > p {
     padding: 20px;
     min-width: 0;
     transition: box-shadow 0.2s;
-}
-
-.cartao:hover {
-    box-shadow: 0 4px 15px #03452f12;
 }
 
 .cartao h2 {
@@ -427,27 +393,13 @@ a.verde {
     transition: color 0.2s;
 }
 
-a.verde:hover {
-    color: #03452f;
-    text-decoration: underline;
-}
-
-.aumento {
-    color: #ef4444;
-    background-color: #ffe5e5;
-    border-radius: 12px;
-    padding: 4px 8px;
-    font-weight: bold;
-}
-
-/* ÍCONES DOS CARTÕES */
+/* ÍCONES E DETALHES DOS CARTÕES */
 
 .cabecalho-cartao {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 15px;
-    cursor: pointer;
 }
 
 .cabecalho-cartao h3 {
@@ -476,24 +428,12 @@ a.verde:hover {
     color: #3478c8;
 }
 
-/* SETAS INTERATIVAS DOS CARTÕES */
-
 .seta-cartao {
     width: 18px;
     height: 18px;
     color: #64736e;
     margin-left: auto;
-    transition: transform 0.2s,
-                color 0.2s;
-}
-
-.cabecalho-cartao:hover .seta-cartao {
-    transform: translateX(4px);
-    color: #08733e;
-}
-
-.cabecalho-cartao:hover h3 {
-    color: #08733e;
+    transition: transform 0.2s, color 0.2s;
 }
 
 .detalhes-cartao[open] .seta-cartao {
@@ -524,7 +464,7 @@ a.verde:hover {
     min-height: 350px;
 }
 
-/* GRÁFICO DE ROSCA INTERATIVO */
+/* GRÁFICO DE ROSCA */
 
 .area-rosca {
     display: flex;
@@ -555,15 +495,11 @@ a.verde:hover {
                 filter 0.2s;
 }
 
-/* FATIA: TODOS PAGOS */
-
 .fatia-pagos {
     stroke: #08733e;
     stroke-dasharray: 45.4545 54.5455;
     stroke-dashoffset: 0;
 }
-
-/* FATIA: PROGRAMADOS */
 
 .fatia-programados {
     stroke: #83cfa5;
@@ -571,15 +507,11 @@ a.verde:hover {
     stroke-dashoffset: -45.4545;
 }
 
-/* FATIA: VENCIMENTOS PRÓXIMOS */
-
 .fatia-proximos {
     stroke: #ffba49;
     stroke-dasharray: 18.1818 81.8182;
     stroke-dashoffset: -72.7272;
 }
-
-/* FATIA: VENCIDOS */
 
 .fatia-vencidos {
     stroke: #ff4055;
@@ -587,22 +519,16 @@ a.verde:hover {
     stroke-dashoffset: -90.9090;
 }
 
-/* EFEITOS INTERATIVOS DA ROSCA */
-
-.rosca-svg:has(a:hover) .fatia {
-    opacity: 0.45;
-}
-
-.rosca-svg a:hover .fatia,
 .rosca-svg a:focus-visible .fatia {
     opacity: 1;
     stroke-width: 48;
     filter: brightness(1.05);
 }
 
-/* PORCENTAGENS DENTRO DAS FATIAS */
+/* PORCENTAGENS DA ROSCA */
 
-.textos-rosca {
+.textos-rosca,
+.centro-grafico {
     pointer-events: none;
 }
 
@@ -613,8 +539,6 @@ a.verde:hover {
     dominant-baseline: middle;
     fill: white;
 }
-
-/* POSICIONAMENTO DAS PORCENTAGENS */
 
 .textos-rosca text:nth-child(1) {
     transform: translate(0.19px, -3.39px);
@@ -632,12 +556,6 @@ a.verde:hover {
 
 .textos-rosca text:nth-child(4) {
     transform: translate(0.46px, -0.76px);
-}
-
-/* CENTRO DA ROSCA */
-
-.centro-grafico {
-    pointer-events: none;
 }
 
 .centro-grafico text {
@@ -675,7 +593,6 @@ a.verde:hover {
     border-bottom: none;
 }
 
-.item-legenda:hover,
 .item-legenda:target {
     background-color: #e8f5e9;
 }
@@ -722,8 +639,6 @@ a.verde:hover {
     margin-top: 25px;
 }
 
-/* EIXO VERTICAL DOS VALORES */
-
 .eixo-valores {
     display: flex;
     flex-direction: column;
@@ -733,8 +648,6 @@ a.verde:hover {
     color: #64736e;
     flex-shrink: 0;
 }
-
-/* GRÁFICO DE BARRAS */
 
 .grafico-barras {
     position: relative;
@@ -764,8 +677,6 @@ a.verde:hover {
     pointer-events: none;
 }
 
-/* MESES DO ANO */
-
 .mes {
     position: relative;
     display: flex;
@@ -786,8 +697,6 @@ a.verde:hover {
     color: #53615e;
 }
 
-/* BARRAS INTERATIVAS */
-
 .barra {
     position: relative;
     width: 85%;
@@ -798,84 +707,31 @@ a.verde:hover {
     border-radius: 4px 4px 0 0;
     padding: 0;
     flex-shrink: 0;
-    cursor: pointer;
-    transition: background-color 0.2s,
-                transform 0.2s;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
-.barra:hover,
 .barra:focus-visible {
     background-color: #16824f;
     transform: scaleX(1.1);
     z-index: 10;
 }
 
-/* ALTURAS DAS BARRAS */
+/* PROPORÇÕES DOS VALORES MENSAIS */
 
-.janeiro {
-    --proporcao: 0.30;
-}
+.janeiro   { --proporcao: 0.30; }
+.fevereiro { --proporcao: 0.42; }
+.marco     { --proporcao: 0.35; }
+.abril     { --proporcao: 0.48; }
+.maio      { --proporcao: 0.48; }
+.junho     { --proporcao: 0.35; }
+.julho     { --proporcao: 0.43; }
+.agosto    { --proporcao: 0.52; }
+.setembro  { --proporcao: 0.59; }
+.outubro   { --proporcao: 0.6125; }
+.novembro  { --proporcao: 0.57; }
+.dezembro  { --proporcao: 0.48; }
 
-.fevereiro {
-    --proporcao: 0.42;
-}
-
-.marco {
-    --proporcao: 0.35;
-}
-
-.abril {
-    --proporcao: 0.48;
-}
-
-.maio {
-    --proporcao: 0.48;
-}
-
-.junho {
-    --proporcao: 0.35;
-}
-
-.julho {
-    --proporcao: 0.43;
-}
-
-.agosto {
-    --proporcao: 0.52;
-}
-
-.setembro {
-    --proporcao: 0.59;
-}
-
-.outubro {
-    --proporcao: 0.6125;
-}
-
-.novembro {
-    --proporcao: 0.57;
-}
-
-.dezembro {
-    --proporcao: 0.48;
-}
-
-/* DESTAQUE DO MÊS SELECIONADO */
-
-.outubro .barra {
-    background-color: #03452f;
-}
-
-.outubro .barra:hover {
-    background-color: #16824f;
-}
-
-.outubro small {
-    color: #03452f;
-    font-weight: bold;
-}
-
-/* VALORES AO PASSAR O MOUSE */
+/* VALORES EXIBIDOS NAS BARRAS */
 
 .tooltip {
     position: absolute;
@@ -906,13 +762,84 @@ a.verde:hover {
     border-top-color: #03452f;
 }
 
-.barra:hover .tooltip,
-.barra:focus .tooltip {
+.barra:focus {
+    z-index: 10;
+}
+
+.barra:focus .tooltip,
+.barra:active .tooltip {
     opacity: 1;
     visibility: visible;
 }
 
-/* RESPONSIVIDADE PARA COMPUTADORES MENORES */
+/* EFEITOS INTERATIVOS DO MOUSE */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .sidebar nav a:hover {
+        background-color: #116c48;
+        transform: translateX(3px);
+    }
+
+    .perfil:hover {
+        background-color: #116c48;
+    }
+
+    .notificacoes summary:hover,
+    .perfil-superior summary:hover {
+        background-color: #c8e6d2;
+    }
+
+    .seletor:hover {
+        border-color: #16824f;
+    }
+
+    .cartao:hover {
+        box-shadow: 0 4px 15px #03452f12;
+    }
+
+    a.verde:hover {
+        color: #03452f;
+        text-decoration: underline;
+    }
+
+    .cabecalho-cartao:hover h3 {
+        color: #08733e;
+    }
+
+    .detalhes-cartao:not([open])
+    .cabecalho-cartao:hover .seta-cartao {
+        transform: translateX(4px);
+        color: #08733e;
+    }
+
+    .rosca-svg:has(a:hover) .fatia {
+        opacity: 0.45;
+    }
+
+    .rosca-svg a:hover .fatia {
+        opacity: 1;
+        stroke-width: 48;
+        filter: brightness(1.05);
+    }
+
+    .item-legenda:hover {
+        background-color: #e8f5e9;
+    }
+
+    .barra:hover {
+        background-color: #16824f;
+        transform: scaleX(1.1);
+        z-index: 10;
+    }
+
+    .barra:hover .tooltip {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* RESPONSIVIDADE PARA COMPUTADORES */
 
 @media (max-width: 1280px) {
 
@@ -935,7 +862,6 @@ a.verde:hover {
     .campo-busca {
         width: 55%;
     }
-
 }
 
 /* RESPONSIVIDADE PARA TABLETS */
@@ -953,7 +879,6 @@ a.verde:hover {
     .area-graficos > .cartao {
         min-height: 320px;
     }
-
 }
 
 /* RESPONSIVIDADE PARA CELULARES */
@@ -982,11 +907,28 @@ a.verde:hover {
         margin-top: 5px;
     }
 
-    .campo-busca,
-    .busca {
+    .cabecalho {
+        position: relative;
+    }
+
+    .campo-busca {
         width: 100%;
         min-width: 0;
         max-width: 100%;
+    }
+
+    .notificacoes,
+    .perfil-superior {
+        position: static;
+    }
+
+    .painel-notificacoes {
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        padding: 15px;
     }
 
     .cartao {
@@ -1013,6 +955,7 @@ a.verde:hover {
     .legenda {
         width: 100%;
         max-width: none;
+        min-width: 0;
     }
 
     .area-controle-anual {
@@ -1024,10 +967,7 @@ a.verde:hover {
         gap: 3px;
     }
 
-    .mes small {
-        font-size: 9px;
-    }
-
+    .mes small,
     .eixo-valores {
         font-size: 9px;
     }
@@ -1037,9 +977,33 @@ a.verde:hover {
         padding: 6px;
     }
 
+    .janeiro .tooltip,
+    .fevereiro .tooltip {
+        left: 0;
+        transform: none;
+    }
+
+    .novembro .tooltip,
+    .dezembro .tooltip {
+        left: auto;
+        right: 0;
+        transform: none;
+    }
+
+    .janeiro .tooltip::after,
+    .fevereiro .tooltip::after {
+        left: 8px;
+    }
+
+    .novembro .tooltip::after,
+    .dezembro .tooltip::after {
+        left: auto;
+        right: 3px;
+        transform: none;
+    }
 }
 
-/* RESPONSIVIDADE PARA TELAS PEQUENAS */
+/* CELULARES COM TELAS MENORES */
 
 @media (max-width: 400px) {
 
@@ -1063,7 +1027,6 @@ a.verde:hover {
         font-size: 12px;
         padding: 8px;
     }
-
 }
 
 /* ACESSIBILIDADE */
@@ -1076,54 +1039,4 @@ a.verde:hover {
         transition: none !important;
         animation: none !important;
     }
-/* Remover destaque permanente do menu */
-
-.sidebar nav .ativo,
-.sidebar nav a:first-child {
-    background-color: transparent;
-    font-weight: normal;
-}
-
-/* Destacar somente ao passar o mouse */
-
-.sidebar nav a:hover {
-    background-color: #116c48;
-}
-
-/* Remover destaque permanente de outubro */
-
-.outubro .barra {
-    background-color: #a5d6b8;
-}
-
-.outubro small {
-    color: #53615e;
-    font-weight: normal;
-}
-
-/* Destacar as barras ao passar o mouse */
-
-.barra:hover,
-.outubro .barra:hover {
-    background-color: #16824f;
-}
-/* Linha suave abaixo de Configurações */
-.sidebar nav {
-    position: relative;
-}
-
-.sidebar nav::after {
-    content: "";
-    position: absolute;
-    bottom: -15px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(
-        to right,
-        transparent,
-        rgba(255, 255, 255, 0.45),
-        transparent
-    );
-}
 }

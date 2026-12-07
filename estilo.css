@@ -1148,4 +1148,33 @@ a.verde {
 
 .rosca-svg a:focus {
     outline: none;
+}/* Efeitos de clique no computador */
+
+@media (hover: hover) and (pointer: fine) {
+
+    /* Menu lateral */
+    .sidebar nav a:focus,
+    .sidebar nav a:active {
+        background-color: rgba(34, 197, 94, 0.20);
+        box-shadow: inset 0 0 0 1px #22c55e;
+        border-radius: 8px;
+    }
+
+    /* Gráfico de rosca */
+    .rosca-svg .fatia {
+        transition: opacity 0.3s, transform 0.3s;
+        transform-origin: center;
+        transform-box: fill-box;
+        cursor: pointer;
+    }
+
+    .rosca-svg:has(a:focus) .fatia {
+        opacity: 0.25;
+    }
+
+    .rosca-svg a:focus .fatia,
+    .rosca-svg a:active .fatia {
+        opacity: 1;
+        transform: scale(1.05);
+    }
 }

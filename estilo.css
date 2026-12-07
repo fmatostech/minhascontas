@@ -1039,4 +1039,27 @@ a.verde {
         transition: none !important;
         animation: none !important;
     }
+}/* Interatividade do menu lateral */
+.sidebar nav a:hover,
+.sidebar nav a:active,
+.sidebar nav a:focus {
+    background-color: #116c48;
+    transform: translateX(3px);
+}
+
+/* Interatividade de todos os meses */
+.barra:hover,
+.barra:active,
+.barra:focus {
+    background-color: #16824f;
+    transform: scaleX(1.1);
+    z-index: 10;
+}
+
+/* Exibição dos valores */
+.barra:hover .tooltip,
+.barra:active .tooltip,
+.barra:focus .tooltip {
+    opacity: 1;
+    visibility: visible;
 }

@@ -785,4 +785,47 @@ a.verde { font-size: 13px; font-weight: bold; transition: color 0.2s; }
     transform: scale(1.03);
     box-shadow: 0 2px 8px #00000015;
     font-weight: bold;
+}/* AJUSTES FINAIS NO MOBILE */
+
+@media (max-width: 767px) {
+
+    /* Perfil abaixo de Configurações */
+
+    .sidebar:has(#menu-mobile:checked) .menu-conteudo nav {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+    }
+
+    .sidebar:has(#menu-mobile:checked) .menu-perfil {
+        display: block !important;
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        margin-top: 10px !important;
+    }
+
+    /* Destaque da legenda ao selecionar a rosca */
+
+    .area-rosca:has(.item-legenda:target) .item-legenda {
+        opacity: 0.35;
+        transition: opacity 0.25s;
+    }
+
+    .area-rosca .item-legenda:target {
+        opacity: 1 !important;
+        font-weight: bold;
+        background-color: #e8f5e9;
+        border-radius: 8px;
+    }
+
+    .area-rosca:has(.fatia-pagos:active) #pagos,
+    .area-rosca:has(.fatia-programados:active) #programados,
+    .area-rosca:has(.fatia-proximos:active) #proximos,
+    .area-rosca:has(.fatia-vencidos:active) #vencidos {
+        opacity: 1 !important;
+        font-weight: bold;
+        background-color: #e8f5e9;
+        border-radius: 8px;
+    }
 }

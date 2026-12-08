@@ -631,4 +631,73 @@ a.verde { font-size: 13px; font-weight: bold; transition: color 0.2s; }
         min-width: 0;
         max-width: 100%;
     }
+}/* CORREÇÃO DO MENU LATERAL */
+
+.sidebar nav input[type="radio"] {
+    display: none !important;
+}
+
+.sidebar nav .opcao-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    color: white;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+/* Mantém a opção selecionada em verde */
+
+.sidebar nav input[type="radio"]:checked + .opcao-menu {
+    background-color: #16824f !important;
+    color: white !important;
+}
+
+/* Destaque ao passar o mouse */
+
+@media (hover: hover) {
+    .sidebar nav .opcao-menu:hover {
+        background-color: #116c48;
+    }
+}
+
+/* CORREÇÃO DO MENU NO CELULAR */
+
+@media (max-width: 767px) {
+
+    .sidebar {
+        position: relative !important;
+        z-index: 9999 !important;
+        overflow: visible !important;
+    }
+
+    .sidebar:has(#menu-mobile:checked) .menu-conteudo {
+        z-index: 9999 !important;
+    }
+
+    .sidebar:has(#menu-mobile:checked) nav {
+        display: flex !important;
+        flex-direction: column !important;
+        position: static !important;
+        width: 100% !important;
+    }
+
+    .sidebar nav .opcao-menu {
+        width: 100%;
+        touch-action: manipulation;
+    }
+
+    .campo-busca {
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    main#inicio {
+        position: relative !important;
+        z-index: 0 !important;
+    }
 }

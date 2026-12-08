@@ -456,3 +456,134 @@ a.verde { font-size: 13px; font-weight: bold; transition: color 0.2s; }
 
     .rosca-svg a:focus .fatia, .rosca-svg a:active .fatia { opacity: 1; transform: scale(1.10); filter: saturate(1.6) brightness(1.15); stroke-width: 58px; }
 }
+/* SELEÇÃO PERSISTENTE DO MENU */
+
+.menu-opcao {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.sidebar nav label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav .menu-opcao:checked + label {
+    background-color: #16824f;
+}
+
+.sidebar nav .menu-opcao:focus-visible + label {
+    outline: 2px solid white;
+}
+
+@media (hover: hover) {
+    .sidebar nav label:hover {
+        background-color: #116c48;
+    }
+}
+
+
+/* GRÁFICO DE ROSCA */
+
+.rosca-svg {
+    overflow: visible;
+}
+
+.area-rosca .rosca-svg .fatia {
+    transform: rotate(-90deg) !important;
+    transform-origin: 110px 110px !important;
+    transform-box: view-box !important;
+    stroke-width: 42px !important;
+    opacity: 1 !important;
+    filter: none !important;
+    cursor: pointer;
+    transition: opacity 0.25s,
+                stroke-width 0.25s,
+                filter 0.25s;
+}
+
+
+/* Reduz o destaque das demais fatias */
+
+.area-rosca:has(.item-legenda:target)
+.rosca-svg .fatia {
+    opacity: 0.18 !important;
+    stroke-width: 42px !important;
+    filter: none !important;
+}
+
+
+/* Destaca somente a fatia selecionada */
+
+.area-rosca:has(#pagos:target)
+.rosca-svg .fatia-pagos,
+
+.area-rosca:has(#programados:target)
+.rosca-svg .fatia-programados,
+
+.area-rosca:has(#proximos:target)
+.rosca-svg .fatia-proximos,
+
+.area-rosca:has(#vencidos:target)
+.rosca-svg .fatia-vencidos {
+    opacity: 1 !important;
+    stroke-width: 58px !important;
+    filter: saturate(1.7) brightness(1.12) !important;
+}
+
+
+/* Destaque com o mouse no computador */
+
+@media (hover: hover) {
+
+    .area-rosca:not(:has(.item-legenda:target))
+    .rosca-svg:has(a:hover) .fatia {
+        opacity: 0.18 !important;
+    }
+
+    .area-rosca:not(:has(.item-legenda:target))
+    .rosca-svg a:hover .fatia {
+        opacity: 1 !important;
+        stroke-width: 58px !important;
+    }
+
+}
+
+
+/* Texto central da rosca */
+
+.rosca-svg .textos-rosca,
+.rosca-svg .centro-grafico {
+    pointer-events: none;
+}
+
+
+/* AJUSTES MOBILE */
+
+@media (max-width: 767px) {
+
+    .sidebar {
+        z-index: 50;
+    }
+
+    .sidebar h2 {
+        padding-right: 48px;
+    }
+
+    .sidebar nav label {
+        padding: 10px;
+    }
+
+    .sidebar nav .menu-opcao:checked + label {
+        background-color: #16824f;
+    }
+
+}
